@@ -1,0 +1,8 @@
+.env
+node_modules/
+uploads/
+lawyer_portal.db
+lawyer_portal.db-shm
+lawyer_portal.db-wal
+.claude/
+.vscode/

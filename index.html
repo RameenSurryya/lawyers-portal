@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Lawyer Portal | Login</title>
+
+  <!-- CSS File -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="auth-page">
+
+    <div class="auth-overlay"></div>
+
+    <div class="auth-container">
+
+      <div class="auth-card">
+
+        <!-- Newspaper Masthead -->
+        <div class="auth-masthead">
+          <div class="auth-masthead-rules"><span>⚖</span></div>
+          <h1 class="auth-masthead-title">Lawyer Portal</h1>
+          <p class="auth-masthead-sub">Pakistan &middot; Legal Case Management &middot; Advocate Portal</p>
+          <div class="auth-masthead-bottom-rules"><span>&#8727;</span></div>
+        </div>
+
+        <!-- Brand Section -->
+        <div class="brand-section">
+
+          <div class="logo-box">
+            <img src="assets/images/logo.png" alt="Lawyer Portal Logo" class="logo-img" />
+            <span class="logo-fallback">⚖</span>
+          </div>
+
+          <div>
+            <h1>Lawyer Portal</h1>
+            <p>Professional legal access for Pakistani lawyers</p>
+          </div>
+
+        </div>
+
+        <!-- Login Heading -->
+        <div class="form-heading">
+          <h2>Welcome Back</h2>
+          <p>Login to continue to your legal dashboard</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+
+          <div class="input-group">
+            <label for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Enter your email address"
+              required
+            />
+            <small id="loginEmailError" class="error"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter your password"
+              required
+            />
+            <small id="loginPasswordError" class="error"></small>
+          </div>
+
+          <button type="submit" class="btn primary-btn">
+            Login
+          </button>
+
+          <p class="switch-text">
+            Do not have an account?
+            <a href="signup.html">Create Account</a>
+          </p>
+
+          <p id="loginMessage" class="message"></p>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JavaScript File -->
+  <script src="js/auth.js?v=2"></script>
+</body>
+</html>

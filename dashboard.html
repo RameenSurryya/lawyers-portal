@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Lawyer Portal | Dashboard</title>
+
+  <!-- CSS File -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="dashboard-page">
+
+    <!-- Top Navbar -->
+    <header class="navbar">
+
+      <div class="nav-brand">
+
+        <!-- Logo from assets/images/logo.png -->
+        <div class="nav-logo-box">
+          <img src="assets/images/logo.png" alt="Lawyer Portal Logo" class="nav-logo-img" />
+          <span class="nav-logo-fallback">⚖</span>
+        </div>
+
+        <div>
+          <h1>Lawyer Portal</h1>
+          <p id="welcomeUser">Professional Legal Dashboard</p>
+        </div>
+
+      </div>
+
+      <button id="logoutBtn" class="btn logout-btn">
+        Logout
+      </button>
+
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-container">
+
+      <section class="dashboard-heading">
+        <h2>Select Court Category</h2>
+        <p>
+          Choose the court section you want to access. You can later add case records,
+          client details, hearing dates, and legal documents inside each section.
+        </p>
+      </section>
+
+      <!-- Upcoming Hearings Notification Panel -->
+      <section id="notifPanel" class="notif-panel">
+
+        <div class="notif-panel-header">
+          <div class="notif-panel-title">
+            <span class="notif-bell">&#128276;</span>
+            <h3>Upcoming Hearings</h3>
+          </div>
+          <div class="notif-filters">
+            <button class="notif-filter-btn" data-filter="day">Today</button>
+            <button class="notif-filter-btn active" data-filter="week">This Week</button>
+            <button class="notif-filter-btn" data-filter="month">This Month</button>
+            <button id="printHearingsBtn" class="btn secondary-btn notif-print-btn" type="button">&#128424; Print</button>
+          </div>
+        </div>
+
+        <div id="notifList" class="notif-list">
+          <p class="notif-empty">Loading upcoming hearings...</p>
+        </div>
+
+      </section>
+
+      <div id="hearingsPrintView" class="hearings-print-view"></div>
+
+      <section class="court-grid">
+
+        <!-- High Court Card -->
+        <a href="high-court.html" class="court-card">
+
+          <div class="court-icon-box">
+            <!-- 
+              Optional icon:
+              Add high-court.png inside assets/icons/
+            -->
+            <img src="assets/icons/high-court.png" alt="High Court Icon" class="court-icon-img" />
+            <span class="court-icon-fallback">🏛</span>
+          </div>
+
+          <div class="court-card-content">
+            <h3>High Court</h3>
+            <p>
+              Access High Court related cases, hearing schedules, documents,
+              and professional legal records.
+            </p>
+          </div>
+
+          <span class="card-arrow">→</span>
+
+        </a>
+
+        <!-- Lower Courts Card -->
+        <a href="lower-court.html" class="court-card">
+
+          <div class="court-icon-box">
+            <!-- 
+              Optional icon:
+              Add lower-court.png inside assets/icons/
+            -->
+            <img src="assets/icons/lower-court.png" alt="Lower Courts Icon" class="court-icon-img" />
+            <span class="court-icon-fallback">📜</span>
+          </div>
+
+          <div class="court-card-content">
+            <h3>Lower Courts</h3>
+            <p>
+              Access Lower Courts matters, district court cases, client records,
+              and legal case tracking.
+            </p>
+          </div>
+
+          <span class="card-arrow">→</span>
+
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- JavaScript File -->
+  <script src="js/auth.js?v=2"></script>
+</body>
+</html>

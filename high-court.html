@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Lawyer Portal | High Court</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-court-type="high" data-court-name="High Court">
+
+  <div class="inner-page">
+
+    <header class="navbar">
+
+      <div class="nav-brand">
+
+        <div class="nav-logo-box">
+          <img src="assets/images/logo.png" alt="Lawyer Portal Logo" class="nav-logo-img" />
+          <span class="nav-logo-fallback">⚖</span>
+        </div>
+
+        <div>
+          <h1>High Court</h1>
+          <p>High Court case management section</p>
+        </div>
+
+      </div>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn secondary-btn">Dashboard</a>
+        <button id="logoutBtn" class="btn logout-btn">Logout</button>
+      </div>
+
+    </header>
+
+    <main class="page-container">
+
+      <!-- ADD CASE -->
+      <section id="addCaseSection" class="court-inner-section hidden">
+
+        <div class="section-nav">
+          <button id="backFromAddCase" class="btn secondary-btn back-btn">&#8592; Back</button>
+          <h3>Add New Case</h3>
+        </div>
+
+        <div class="case-panel">
+          <p class="panel-note">
+            Case Type and Client / Reference are typed manually. Previously used entries
+            will appear as suggestions next time.
+          </p>
+
+          <form id="caseForm" class="case-form">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regNo">Reg. No.</label>
+                <input type="text" id="regNo" placeholder="Enter registration number" required />
+              </div>
+
+              <div class="form-group">
+                <label for="caseNo">Case No.</label>
+                <input type="text" id="caseNo" placeholder="Enter case number" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="caseTitle">Case Title</label>
+              <input type="text" id="caseTitle" placeholder="Example: Muhammad Ali vs The State" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="caseType">Case Type</label>
+                <input
+                  type="text"
+                  id="caseType"
+                  list="caseTypeSuggestions"
+                  placeholder="Civil, Criminal, Writ, Appeal, Family etc."
+                  required
+                />
+                <datalist id="caseTypeSuggestions"></datalist>
+              </div>
+
+              <div class="form-group">
+                <label for="clientRef">Client / Reference</label>
+                <input
+                  type="text"
+                  id="clientRef"
+                  list="clientRefSuggestions"
+                  placeholder="Enter client or reference name"
+                  required
+                />
+                <datalist id="clientRefSuggestions"></datalist>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cellNo">Cell No.</label>
+              <input type="text" id="cellNo" placeholder="Enter cell number" required />
+            </div>
+
+            <button type="submit" class="btn primary-btn">Add Case</button>
+
+          </form>
+        </div>
+
+      </section>
+
+      <!-- CASE LIST -->
+      <section id="caseListSection" class="court-inner-section court-list-section">
+
+        <div class="section-nav">
+          <h3>Case List</h3>
+          <button id="goAddCase" class="btn primary-btn add-case-list-btn" type="button">+ Add Case</button>
+        </div>
+
+        <div class="case-panel">
+          <div class="case-tools">
+            <input type="text" id="caseSearch" placeholder="Search by title, phone, client, case no..." />
+            <select id="caseSort">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="alpha-asc">A to Z</option>
+              <option value="alpha-desc">Z to A</option>
+            </select>
+          </div>
+          <div id="caseList" class="case-list">
+            <p class="empty-message">No cases added yet.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="caseDiarySection" class="court-diary-section hidden">
+
+        <div class="diary-actions">
+          <div>
+            <h3>Court Diary / Case Record</h3>
+            <p>This record is linked with the selected case and current lawyer profile.</p>
+          </div>
+
+          <div class="diary-action-buttons">
+            <button id="saveDiaryBtn" class="btn primary-btn">Save Record</button>
+            <button id="printDiaryBtn" class="btn secondary-btn">Print</button>
+            <button id="additionalDataBtn" class="btn secondary-btn">&#128206; Additional Data</button>
+            <button id="closeDiaryBtn" class="btn secondary-btn">Close</button>
+          </div>
+        </div>
+
+        <p id="diarySaveMessage" class="diary-save-message"></p>
+
+        <div class="court-diary paper-diary">
+
+          <!-- HEADER -->
+          <div class="paper-header">
+            <div class="paper-reg-box">
+              <span class="paper-small-label">RFA No.</span>
+              <span id="diaryRegNo" class="paper-reg-value"></span>
+            </div>
+            <div class="paper-header-center">
+              <p class="paper-motto">Strive for Justice</p>
+              <div class="paper-from-row">
+                <span class="paper-from-text">From the Office of</span>
+                <strong class="paper-advocate-label">Advocate</strong>
+              </div>
+            </div>
+            <div class="paper-scale-circle">⚖</div>
+          </div>
+
+          <!-- LAWYER STAMP -->
+          <div class="paper-lawyer-area">
+            <div class="paper-lawyer-stamp">
+              <span id="diaryLawyerName" class="paper-lawyer-name"></span>
+              <small id="diaryOfficeName" class="paper-office-name"></small>
+            </div>
+          </div>
+
+          <!-- CASE INFO ROWS -->
+          <div class="paper-info-block">
+
+            <div class="paper-row">
+              <span class="paper-field-label">Case No.</span>
+              <span id="diaryCaseNo" class="paper-blank-val"></span>
+              <span class="paper-divider"></span>
+              <span class="paper-field-label">Case Type</span>
+              <span id="diaryCaseType" class="paper-blank-val"></span>
+              <span class="paper-divider"></span>
+              <span class="paper-field-label">Filing Date (تاریخ آمد)</span>
+              <input type="date" id="diaryFilingDate" class="paper-blank-inp" />
+              <span class="paper-divider"></span>
+              <span class="paper-field-label">Registered (تاریخ دائرہ)</span>
+              <input type="date" id="diaryRegDate" class="paper-blank-inp" />
+            </div>
+
+            <div class="paper-row">
+              <span class="paper-field-label">Name of Second Counsel (نام وکیل ثانی)</span>
+              <input type="text" id="diaryCounsel" class="paper-blank-inp paper-inp-flex" />
+            </div>
+
+            <div class="paper-row">
+              <span class="paper-field-label">Plaintiff (الیب)</span>
+              <span id="diaryPlaintiff" class="paper-blank-val paper-val-flex"></span>
+              <span class="paper-vs-badge">vs.</span>
+              <span class="paper-field-label">Defendant (بنام)</span>
+              <span id="diaryDefendant" class="paper-blank-val paper-val-flex"></span>
+            </div>
+
+            <div class="paper-row">
+              <span class="paper-field-label">Before the Honorable Court (بعدالت جناب)</span>
+              <span id="diaryCourtName" class="paper-blank-val paper-val-flex"></span>
+            </div>
+
+            <div class="paper-row">
+              <span class="paper-field-label">Civil / Criminal (دعویٰ یا جرم)</span>
+              <input type="text" id="diaryCivilCriminal" class="paper-blank-inp" />
+              <span class="paper-divider"></span>
+              <span class="paper-field-label">Appeal / Grievance (اپیل یا گرانی)</span>
+              <input type="text" id="diaryAppealGrievance" class="paper-blank-inp" />
+              <span class="paper-divider"></span>
+              <span class="paper-field-label">Opposite Party (مجانب)</span>
+              <input type="text" id="diaryOppositeParty" class="paper-blank-inp paper-inp-flex" />
+            </div>
+
+          </div>
+
+          <!-- PROCEEDINGS TABLE -->
+          <div class="paper-proc-title">
+            Dates of Appearances and Proceedings (تاریخ ہائے پیشی اور کاروائی)
+          </div>
+
+          <table class="paper-proc-table">
+            <thead>
+              <tr>
+                <th>Hearing Date <span class="urdu-note">تاریخ پیشی</span></th>
+                <th>Status <span class="urdu-note">کیفیت</span></th>
+                <th>Hearing Date <span class="urdu-note">تاریخ پیشی</span></th>
+                <th>Status <span class="urdu-note">کیفیت</span></th>
+              </tr>
+            </thead>
+            <tbody id="diaryTableBody"></tbody>
+          </table>
+
+          <p class="proc-table-note">Maximum 24 proceeding entries per case record.</p>
+
+          <!-- BOTTOM FIELDS -->
+          <div class="paper-bottom-block">
+            <div class="paper-row">
+              <span class="paper-field-label">Case Result (نتیجہ مقدمہ)</span>
+              <input type="text" id="diaryCaseResult" class="paper-blank-inp paper-inp-flex" />
+              <span class="paper-divider"></span>
+              <span class="paper-field-label">Decision Date (تاریخ فیصلہ)</span>
+              <input type="date" id="diaryDecisionDate" class="paper-blank-inp" />
+            </div>
+            <div class="paper-row">
+              <span class="paper-field-label">Client Address (پتہ موکل)</span>
+              <input type="text" id="diaryClientAddress" class="paper-blank-inp paper-inp-flex" />
+            </div>
+          </div>
+
+          <!-- FOOTER -->
+          <div class="paper-diary-footer">
+            Lawyer Portal &mdash; <span id="diaryCourtFooter">High Court</span> Case Record
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FILE / ADDITIONAL DATA PANEL -->
+      <section id="filePanelSection" class="file-panel-section hidden">
+
+        <div class="file-panel">
+
+          <div class="file-panel-header">
+            <h4>&#128206; Additional Case Documents</h4>
+            <button id="closePanelBtn" class="btn secondary-btn back-btn">&#x2715; Close</button>
+          </div>
+
+          <label for="fileUploadInput" class="file-upload-zone" id="fileUploadZone">
+            <span class="file-upload-icon">&#128206;</span>
+            <span class="file-upload-text">Click to select a file or drag &amp; drop here</span>
+            <small class="file-upload-hint">Images (JPG, PNG, GIF), PDF, Word, Excel, TXT &mdash; max 10 MB</small>
+            <input type="file" id="fileUploadInput" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx,.txt,.xls,.xlsx" />
+          </label>
+
+          <p id="fileUploadMsg" class="message"></p>
+
+          <div id="fileList" class="file-list">
+            <p class="notif-empty">No files uploaded yet for this case.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PASSWORD CONFIRM MODAL -->
+      <div id="passwordConfirmModal" class="modal-overlay hidden">
+        <div class="modal-box">
+          <h4>Confirm Password</h4>
+          <p id="passwordConfirmMessage" class="modal-message">Enter your login password to continue.</p>
+          <input type="password" id="passwordConfirmInput" placeholder="Password" />
+          <p id="passwordConfirmError" class="error"></p>
+          <div class="modal-actions">
+            <button id="passwordConfirmCancel" class="btn secondary-btn" type="button">Cancel</button>
+            <button id="passwordConfirmSubmit" class="btn danger-btn" type="button">Confirm</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="js/auth.js?v=2"></script>
+</body>
+</html>
